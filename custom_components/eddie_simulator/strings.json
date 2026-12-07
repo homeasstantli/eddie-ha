@@ -1,0 +1,12 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Eddie Simulator",
+        "description": "Choose the Chromecast or Google TV to cast to, and the address of the game.",
+        "data": { "media_player": "Cast device", "url": "Game address" }
+      }
+    },
+    "abort": { "single_instance_allowed": "Eddie Simulator is already set up." }
+  }
+}

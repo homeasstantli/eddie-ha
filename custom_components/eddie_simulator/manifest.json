@@ -1,0 +1,12 @@
+{
+  "domain": "eddie_simulator",
+  "name": "Eddie Simulator",
+  "version": "0.1.0",
+  "documentation": "https://github.com/homeasstantli/eddie-ha",
+  "issue_tracker": "https://github.com/homeasstantli/eddie-ha/issues",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": [],
+  "requirements": [],
+  "iot_class": "local_push"
+}
