@@ -1,8 +1,5 @@
-"""Eddie Simulator: cast two scenes of the game to a Chromecast / Google TV."""
+"""Eddie Simulator: cast two scene videos to a Chromecast / Google TV."""
 from __future__ import annotations
-
-import json
-from urllib.parse import urlencode
 
 import voluptuous as vol
 
@@ -24,21 +21,20 @@ CAST_SCHEMA = vol.Schema(
 
 
 def scene_url(base: str, scene: str) -> str:
-    """The game page for a scene, in full-screen cast mode."""
-    return f"{base.rstrip('/')}/?{urlencode({'scene': scene})}"
+    """The video clip for a scene, hosted next to the game."""
+    return f"{base.rstrip('/')}/assets/cast/{scene}.mp4"
 
 
 async def async_cast(hass: HomeAssistant, entry: ConfigEntry, scene: str, player: str | None = None) -> None:
-    """Show the scene on the cast device with DashCast."""
+    """Play the scene's video clip on the cast device."""
     player = player or entry.data[CONF_PLAYER]
-    url = scene_url(entry.data[CONF_URL], scene)
     await hass.services.async_call(
         "media_player",
         "play_media",
         {
             "entity_id": player,
-            "media_content_type": "cast",
-            "media_content_id": json.dumps({"app_name": "dashcast", "media_id": url, "force": True}),
+            "media_content_type": "video/mp4",
+            "media_content_id": scene_url(entry.data[CONF_URL], scene),
         },
         blocking=True,
     )
